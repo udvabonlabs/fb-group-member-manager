@@ -1,0 +1,588 @@
+/* Scoped styles for FB Group Member Manager floating panel */
+.fbgmm-root,
+.fbgmm-root * {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.fbgmm-root {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 2147483647;
+  color: #1c1e21;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.fbgmm-root.fbgmm-dock-left {
+  right: auto;
+  left: 16px;
+}
+
+.fbgmm-root.fbgmm-hidden {
+  display: none !important;
+}
+
+/* Minimized pill */
+.fbgmm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.fbgmm-pill:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.fbgmm-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.fbgmm-pill-dot.is-running {
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.35);
+}
+
+.fbgmm-pill-dot.is-paused {
+  background: #fbbf24;
+}
+
+.fbgmm-pill-dot.is-error {
+  background: #f87171;
+}
+
+/* Expanded panel */
+.fbgmm-panel {
+  width: 332px;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+}
+
+.fbgmm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: #ffffff;
+}
+
+.fbgmm-header.is-ban {
+  background: linear-gradient(135deg, #b42318, #d92d20);
+}
+
+.fbgmm-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fbgmm-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fbgmm-icon-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.fbgmm-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.fbgmm-body {
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fbgmm-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fbgmm-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #f0f2f5;
+  color: #4b4f56;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.fbgmm-status-pill.is-running {
+  background: #e7f6e6;
+  color: #207a14;
+}
+
+.fbgmm-status-pill.is-paused {
+  background: #fff4df;
+  color: #9c6200;
+}
+
+.fbgmm-status-pill.is-error {
+  background: #ffebe9;
+  color: #b42318;
+}
+
+.fbgmm-status-pill.is-done {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.fbgmm-fb-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: #65676b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Stats grid */
+.fbgmm-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.fbgmm-stat {
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 7px 6px;
+  text-align: center;
+}
+
+.fbgmm-stat-val {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.fbgmm-stat-label {
+  font-size: 10px;
+  color: #64748b;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+/* Notice & warning */
+.fbgmm-notice {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.fbgmm-warning {
+  background: #ffebe9;
+  border: 1px solid #f5b5ae;
+  color: #b42318;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* GQL status box */
+.fbgmm-gql-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  padding: 6px 9px;
+  font-size: 11px;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.fbgmm-gql-box.is-ready {
+  background: #e7f6e6;
+  border-color: #a6dba2;
+  color: #1e6b14;
+}
+
+.fbgmm-gql-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fbgmm-gql-clear {
+  background: none;
+  border: none;
+  color: #b42318;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+/* Form fields */
+.fbgmm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fbgmm-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.fbgmm-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.fbgmm-input,
+.fbgmm-select,
+.fbgmm-textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+}
+
+.fbgmm-input:focus,
+.fbgmm-select:focus,
+.fbgmm-textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+}
+
+.fbgmm-textarea {
+  min-height: 44px;
+  max-height: 86px;
+  resize: vertical;
+}
+
+/* Checkboxes */
+.fbgmm-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+
+.fbgmm-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #1c1e21;
+  cursor: pointer;
+  user-select: none;
+}
+
+.fbgmm-check input[type="checkbox"] {
+  accent-color: #2563eb;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Buttons */
+.fbgmm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.fbgmm-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.fbgmm-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.fbgmm-btn-full {
+  grid-column: 1 / -1;
+}
+
+.fbgmm-btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.fbgmm-btn-primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.fbgmm-btn-danger {
+  background: #d92d20;
+  color: #ffffff;
+}
+
+.fbgmm-btn-danger:hover:not(:disabled) {
+  background: #b42318;
+}
+
+.fbgmm-btn-secondary {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.fbgmm-btn-secondary:hover:not(:disabled) {
+  background: #cbd5e1;
+}
+
+.fbgmm-btn-warning {
+  background: #f59e0b;
+  color: #1c1e21;
+}
+
+.fbgmm-btn-warning:hover:not(:disabled) {
+  background: #d97706;
+}
+
+.fbgmm-btn-stop {
+  background: #334155;
+  color: #ffffff;
+}
+
+.fbgmm-btn-stop:hover:not(:disabled) {
+  background: #1e293b;
+}
+
+/* Telegram Remote collapsible section */
+.fbgmm-remote {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  padding: 6px 9px;
+}
+
+.fbgmm-remote summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.fbgmm-remote summary::-webkit-details-marker {
+  display: none;
+}
+
+.fbgmm-remote-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.fbgmm-remote-badge.is-online {
+  background: #e7f6e6;
+  color: #207a14;
+}
+
+.fbgmm-remote-badge.is-offline {
+  background: #ffebe9;
+  color: #b42318;
+}
+
+.fbgmm-remote-badge.is-warn {
+  background: #fff4df;
+  color: #9c6200;
+}
+
+.fbgmm-remote-body {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fbgmm-remote-grid {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 6px;
+}
+
+.fbgmm-remote-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.fbgmm-remote-hint {
+  font-size: 10.5px;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+/* Log box */
+.fbgmm-log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fbgmm-log-clear {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.fbgmm-log {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  height: 116px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.fbgmm-log-line {
+  margin-bottom: 3px;
+}
+
+.fbgmm-log-line.is-ok {
+  color: #86efac;
+}
+
+.fbgmm-log-line.is-warn {
+  color: #fde047;
+}
+
+.fbgmm-log-line.is-err {
+  color: #fca5a5;
+}
+
+.fbgmm-log-line.is-info {
+  color: #93c5fd;
+}
+
+/* Developer footer */
+.fbgmm-footer {
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 7px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.fbgmm-footer-brand {
+  font-size: 10.5px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.fbgmm-footer-brand a {
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.fbgmm-footer-brand a:hover {
+  text-decoration: underline;
+}
+
+.fbgmm-footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+
+.fbgmm-footer-link {
+  color: #334155;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.12s ease;
+}
+
+.fbgmm-footer-link:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
