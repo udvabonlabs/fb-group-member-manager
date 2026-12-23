@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FB Group Member Manager</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { margin: 0; padding: 14px; width: 300px; background: #f1f5f9; color: #0f172a; }
+    .card { background: #ffffff; border-radius: 10px; padding: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid #cbd5e1; }
+    .header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .logo { width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+    h1 { font-size: 14px; margin: 0; font-weight: 700; color: #0f172a; }
+    .sub { font-size: 11px; color: #64748b; margin-top: 1px; }
+    .status { background: #f1f5f9; border-radius: 8px; padding: 8px 10px; font-size: 12px; margin-bottom: 10px; line-height: 1.45; }
+    .status strong { color: #0f172a; }
+    .btn { width: 100%; border: none; border-radius: 6px; padding: 8px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .tip { margin-top: 10px; font-size: 11px; color: #64748b; line-height: 1.4; border-top: 1px solid #e2e8f0; padding-top: 8px; }
+    .footer { margin-top: 10px; padding-top: 8px; border-top: 1px solid #e2e8f0; text-align: center; font-size: 10.5px; color: #64748b; }
+    .footer a { color: #2563eb; text-decoration: none; font-weight: 600; }
+    .footer a:hover { text-decoration: underline; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; margin-top: 3px; color: #94a3b8; }
+    .footer-links a { color: #334155; }
+    .footer-links a:hover { color: #2563eb; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="logo">M</div>
+      <div>
+        <h1>FB Group Member Manager</h1>
+        <div class="sub">Unified Remove, Ban &amp; Telegram Remote</div>
+      </div>
+    </div>
+
+    <div class="status" id="status-box">Checking current tab...</div>
+
+    <button type="button" class="btn btn-primary" id="toggle-btn" style="display:none;">Show / Toggle On-Page Panel</button>
+    <button type="button" class="btn btn-secondary" id="open-members-btn">Open Your Facebook Groups</button>
+
+    <div class="tip">
+      <strong>Tip:</strong> Works on any Facebook group where you are admin (English UI). Always click <em>Test 1 Member</em> first before starting a batch.
+    </div>
+
+    <div class="footer">
+      <div>Built by <a href="https://udvabonlabs.com/" target="_blank" rel="noopener noreferrer">Udvabon Labs</a></div>
+      <div class="footer-links">
+        <a href="https://udvabonlabs.com/" target="_blank" rel="noopener noreferrer">Website</a>
+        <span>·</span>
+        <a href="https://github.com/udvabonlabs" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>·</span>
+        <a href="https://api.whatsapp.com/send/?phone=8801629920366&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <span>·</span>
+        <a href="https://www.facebook.com/udvabonlabs" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
